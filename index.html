@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Avengers Doomsday Countdown · Version 1.1 · 2026-11-29 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030806">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Doomsday">
+<title>Avengers: Doomsday Countdown</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600&display=swap">
+<style>
+:root{--bg:#030806;--gold:#b8ff6a;--violet:#4fd98a;--green:#6dff9a;--red:#ff5a4d;--txt:#eef5ef}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:'Oswald',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+
+.art{position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:3px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media (orientation:landscape) and (min-width:700px){.art{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}}
+.tile{position:relative;overflow:hidden;background:#000}
+.tile svg{width:100%;height:100%;display:block}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes flick{0%,100%{opacity:1}15%{opacity:.15}30%{opacity:1}55%{opacity:.35}70%{opacity:1}}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes drift{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.spin{transform-origin:50px 50px;animation:spin 14s linear infinite}
+.spinr{transform-origin:50px 50px;animation:spinr 9s linear infinite}
+.pulse{transform-origin:50px 50px;animation:pulse 2.4s ease-in-out infinite}
+.flick{animation:flick 1.8s steps(1) infinite}
+.tw{animation:tw 2.8s ease-in-out infinite}
+.drift{animation:drift 6s ease-in-out infinite}
+
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,8,6,.9),rgba(3,8,6,.15) 25%,rgba(3,8,6,.15) 75%,rgba(3,8,6,.92))}
+
+.hole{position:fixed;left:50%;top:50%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(3,8,6,.97) 62%,rgba(3,8,6,.7) 100%);
+  box-shadow:0 0 0 2px var(--gold),0 0 60px rgba(109,255,154,.45),inset 0 0 40px rgba(109,255,154,.2);
+  animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(109,255,154,.3),inset 0 0 30px rgba(109,255,154,.15)}50%{box-shadow:0 0 0 2px var(--gold),0 0 80px rgba(109,255,154,.6),inset 0 0 50px rgba(109,255,154,.3)}}
+.cd{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.inner{width:70vmin;height:70vmin;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.label-top{font-size:4vmin;letter-spacing:.35em;color:var(--violet);margin-bottom:1vmin}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5vmin 4vmin}
+.unit .num{font-family:'Bebas Neue',Impact,sans-serif;font-size:16vmin;line-height:.9;color:var(--gold);text-shadow:0 0 18px rgba(184,255,106,.5);font-variant-numeric:tabular-nums}
+.unit .lbl{font-size:3.4vmin;letter-spacing:.25em;color:var(--violet)}
+.done{font-family:'Bebas Neue',Impact,sans-serif;font-size:13vmin;line-height:.95;color:var(--red);text-shadow:0 0 24px rgba(255,90,77,.8)}
+
+.top{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 14px) 56px 26px 16px;text-align:center;background:linear-gradient(180deg,rgba(3,8,6,.95),rgba(3,8,6,0))}
+.title{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-size:min(12vw,64px);line-height:1;letter-spacing:.04em;color:var(--txt);animation:glitch 4.5s infinite}
+@keyframes glitch{0%,91%,100%{transform:none;text-shadow:none}92%{transform:translateX(-2px);text-shadow:2px 0 var(--red),-2px 0 var(--green)}93%{transform:translateX(2px);text-shadow:-2px 0 var(--red),2px 0 var(--green)}94%{transform:none;text-shadow:none}}
+.sub{font-size:13px;letter-spacing:.3em;color:var(--gold);margin-top:4px}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:24px 16px calc(env(safe-area-inset-bottom) + 18px);text-align:center;background:linear-gradient(0deg,rgba(3,8,6,.97),rgba(3,8,6,0))}
+.hype{font-family:'Bebas Neue',Impact,sans-serif;font-size:min(7vw,34px);letter-spacing:.08em;color:var(--txt);min-height:1.1em;transition:opacity .5s}
+.date{margin-top:6px;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+
+.gear{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid rgba(184,255,106,.5);background:rgba(3,8,6,.7);display:grid;place-items:center;cursor:pointer}
+.gear svg{width:22px;height:22px;fill:var(--gold)}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+.overlay[hidden]{display:none}
+.sheet{width:100%;max-width:520px;max-height:85dvh;overflow:auto;background:#0a120e;border:1px solid rgba(79,217,138,.35);border-radius:18px 18px 0 0;padding:20px 20px calc(env(safe-area-inset-bottom) + 20px);font-family:system-ui,sans-serif;font-size:15px;line-height:1.5}
+.sheet h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.05em;margin:0 0 10px;color:var(--gold)}
+.sheet p{margin:6px 0;color:#cfd8d1}
+.btn{display:block;width:100%;min-height:48px;margin:12px 0;border-radius:12px;border:none;background:var(--gold);color:#030806;font-weight:600;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(79,217,138,.5);color:var(--txt)}
+.small{font-size:13px;color:#8fa096}
+#guide{background:#122018;border-radius:12px;padding:12px;margin-top:8px}
+#guide[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div class="art" id="art"></div>
+<div class="shade"></div>
+
+<div class="hole" aria-hidden="true"></div>
+<div class="cd">
+  <div class="inner">
+    <div class="label-top">NOCH</div>
+    <div class="grid">
+      <div class="unit"><div class="num" id="d">--</div><div class="lbl">TAGE</div></div>
+      <div class="unit"><div class="num" id="h">--</div><div class="lbl">STUNDEN</div></div>
+      <div class="unit"><div class="num" id="m">--</div><div class="lbl">MINUTEN</div></div>
+      <div class="unit"><div class="num" id="s">--</div><div class="lbl">SEKUNDEN</div></div>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <h1 class="title" id="title"></h1>
+  <div class="sub">COUNTDOWN</div>
+</header>
+
+<footer class="bottom">
+  <div class="hype" id="hype"></div>
+  <div class="date" id="date"></div>
+</footer>
+
+<button class="gear" id="gear" aria-label="Einstellungen">
+  <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+</button>
+
+<div class="overlay" id="panel" hidden>
+  <div class="sheet">
+    <h2>EINSTELLUNGEN</h2>
+    <p>Ziel: Sonntag 20.12.2026, 20:20 Uhr (Berlin)</p>
+    <p class="small">Version 1.1 · Stand 29.11.2026</p>
+    <button class="btn" id="install">Als App speichern</button>
+    <div id="guide" hidden>
+      <p><b>Android (Chrome / Samsung Internet):</b> Browser-Menü (⋮) → „Zum Startbildschirm hinzufügen“ bzw. „App installieren“.</p>
+      <p><b>iPhone (Safari):</b> Teilen-Symbol → „Zum Home-Bildschirm“.</p>
+      <p><b>PC (Chrome / Edge):</b> Install-Symbol in der Adressleiste.</p>
+    </div>
+    <button class="btn ghost" id="close">Schließen</button>
+  </div>
+</div>
+
+<script>
+// ===== CONFIG =====
+const CONFIG = {
+  title: 'AVENGERS: DOOMSDAY',
+  target: '2026-12-20T20:20:00+01:00',   // Sonntag 20.12.2026 20:20 Berlin
+  dateLabel: 'SONNTAG · 20.12.2026 · 20:20 UHR',
+  hype: [
+    'DIE LETZTE SCHLACHT RÜCKT NÄHER',
+    'BIST DU BEREIT?',
+    'DER SCHATTEN WÄCHST',
+    'NICHT BLINZELN',
+    'ALLES ODER NICHTS'
+  ],
+  hypeEvery: 3500,
+  version: '1.1',
+  versionDate: '2026-11-29',
+  appName: 'Doomsday Countdown',
+  themeColor: '#030806'
+};
+
+// ===== Kacheln: eigene Grafiken, keine Film-Bilder =====
+const rnd = n => Math.round(Math.random()*n);
+const TILES = [
+  () => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="fog1"><stop offset="0" stop-color="#2e6b4a"/><stop offset="1" stop-color="#030806"/></radialGradient></defs>
+    <rect width="100" height="100" fill="url(#fog1)"/>
+    <g class="spin"><circle cx="50" cy="50" r="42" fill="none" stroke="#6dff9a" stroke-width="2" stroke-dasharray="8 6"/>
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#4fd98a" stroke-width="3" stroke-dasharray="20 10"/></g></svg>`,
+
+  () => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#06100b"/>
+    <path d="M50 8 C30 8 22 28 24 50 L18 94 L82 94 L76 50 C78 28 70 8 50 8Z" fill="#0b1a12" stroke="#2e6b4a" stroke-width="1.5"/>
+    <path d="M36 50 L64 50 L60 58 L40 58Z" fill="#030806"/>
+    <ellipse cx="43" cy="54" rx="4" ry="1.8" fill="#6dff9a" class="pulse"/>
+    <ellipse cx="57" cy="54" rx="4" ry="1.8" fill="#6dff9a" class="pulse"/></svg>`,
+
+  () => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#041008"/>
+    <circle cx="50" cy="50" r="34" fill="#b8ff6a" opacity=".1" class="pulse"/>
+    <path d="M58 5 L38 52 L55 52 L40 96 L70 44 L53 44 L66 5Z" fill="#dfffc4" class="flick"/></svg>`,
+
+  () => { let s=''; for(let i=0;i<45;i++) s+=`<circle cx="${rnd(100)}" cy="${rnd(100)}" r="${(Math.random()*1.4+0.3).toFixed(2)}" fill="#e6ffe9" class="tw" style="animation-delay:${(-Math.random()*3).toFixed(2)}s"/>`;
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#030806"/>${s}</svg>`; },
+
+  () => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#071212"/>
+    <path d="M50 50 L20 10 M50 50 L85 18 M50 50 L90 70 M50 50 L30 92 M50 50 L5 55" stroke="#5af0e0" stroke-width="1.5" fill="none" class="flick"/>
+    <circle cx="50" cy="50" r="6" fill="#5af0e0" class="pulse"/></svg>`,
+
+  () => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#050a07"/>
+    <polygon points="50,10 84,30 84,70 50,90 16,70 16,30" fill="none" stroke="#6dff9a" stroke-width="2" class="pulse"/>
+    <polygon points="50,28 68,38 68,62 50,72 32,62 32,38" fill="none" stroke="#6dff9a" stroke-width="1.5" class="pulse" style="animation-delay:-1s"/>
+    <polygon points="50,44 58,49 58,55 50,60 42,55 42,49" fill="#6dff9a" class="pulse" style="animation-delay:-1.8s"/></svg>`,
+
+  () => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#0a140e"/>
+    <g class="spinr"><circle cx="50" cy="50" r="40" fill="none" stroke="#2e6b4a" stroke-width="5" stroke-dasharray="30 8"/>
+    <circle cx="50" cy="50" r="28" fill="none" stroke="#b8ff6a" stroke-width="2" stroke-dasharray="12 6"/></g></svg>`,
+
+  () => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8ff6a"/><stop offset="1" stop-color="#2e6b4a"/></linearGradient></defs>
+    <rect width="100" height="100" fill="#050a07"/>
+    <polygon points="50,8 88,50 50,92 12,50" fill="url(#gS)" opacity=".85" class="pulse"/>
+    <polygon points="50,22 74,50 50,78 26,50" fill="none" stroke="#030806" stroke-width="2"/></svg>`
+];
+document.getElementById('art').innerHTML = TILES.map(f => `<div class="tile">${f()}</div>`).join('');
+
+// ===== Texte =====
+document.getElementById('title').textContent = CONFIG.title;
+document.getElementById('date').textContent = CONFIG.dateLabel;
+let hi = 0;
+const hypeEl = document.getElementById('hype');
+hypeEl.textContent = CONFIG.hype[0];
+setInterval(() => {
+  hypeEl.style.opacity = 0;
+  setTimeout(() => { hi = (hi + 1) % CONFIG.hype.length; hypeEl.textContent = CONFIG.hype[hi]; hypeEl.style.opacity = 1; }, 500);
+}, CONFIG.hypeEvery);
+
+// ===== Countdown =====
+const T = Date.parse(CONFIG.target);
+const pad = n => String(n).padStart(2, '0');
+const el = { d: document.getElementById('d'), h: document.getElementById('h'), m: document.getElementById('m'), s: document.getElementById('s') };
+function tick() {
+  const diff = T - Date.now();
+  if (diff <= 0) {
+    document.querySelector('.inner').innerHTML = '<div class="done">ES IST<br>SOWEIT</div>';
+    return false;
+  }
+  const sec = Math.floor(diff / 1000);
+  el.d.textContent = Math.floor(sec / 86400);
+  el.h.textContent = pad(Math.floor(sec % 86400 / 3600));
+  el.m.textContent = pad(Math.floor(sec % 3600 / 60));
+  el.s.textContent = pad(sec % 60);
+  return true;
+}
+tick();
+const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000);
+
+// ===== Einstellungen / Als App speichern =====
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+
+try {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="${CONFIG.themeColor}"/><polygon points="256,60 452,256 256,452 60,256" fill="#b8ff6a"/></svg>`;
+  const manifest = {
+    name: CONFIG.appName, short_name: 'Doomsday', display: 'standalone',
+    background_color: CONFIG.themeColor, theme_color: CONFIG.themeColor,
+    icons: [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), sizes: 'any', type: 'image/svg+xml' }]
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+  let link = document.querySelector('link[rel="manifest"]');
+  if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link); }
+  link.href = url;
+} catch (e) { /* Manifest nicht möglich: Anleitung bleibt sichtbar */ }
+
+const panel = document.getElementById('panel');
+document.getElementById('gear').onclick = () => panel.hidden = false;
+document.getElementById('close').onclick = () => panel.hidden = true;
+panel.onclick = e => { if (e.target === panel) panel.hidden = true; };
+document.getElementById('install').onclick = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (e) {}
+    deferredPrompt = null;
+  } else {
+    document.getElementById('guide').hidden = false;
+  }
+};
+</script>
+</body>
+</html>
