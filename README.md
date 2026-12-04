@@ -20,3 +20,15 @@ Alle Einstellungen stehen im `CONFIG`-Block am Anfang des Skripts:
 ## Version
 
 1.1 · Stand 29.11.2026
+
+## Hinweis
+
+Dies ist ein privates Fan-Projekt und steht in keiner Verbindung zu Marvel, Disney oder den Machern des Films. „Avengers: Doomsday“ ist eine Marke bzw. ein Titel des jeweiligen Rechteinhabers und wird hier nur zur Beschreibung verwendet. Die Grafiken sind eigene SVG-Entwürfe, es werden keine Film-Bilder oder Logos verwendet.
+
+Schriften: Bebas Neue und Oswald (Google Fonts, SIL Open Font License), geladen über Google Fonts.
+
+Datenschutz: Die Seite speichert keine Daten, nutzt keine Tracker oder Analytics und sendet keine Nutzerdaten an Dritte. Ausnahme: Der Browser lädt die Schriften von Google Fonts.
+
+## Lizenz
+
+MIT, siehe `LICENSE`.
